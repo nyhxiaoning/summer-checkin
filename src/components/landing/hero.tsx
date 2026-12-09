@@ -41,7 +41,7 @@ export function Hero() {
             <span className="flex h-9 w-9 items-center justify-center rounded-xl border border-primary/35 bg-primary/15 backdrop-blur-md">
               <Leaf className="h-5 w-5 text-primary" weight="fill" />
             </span>
-            <span className="text-[15px] tracking-wide">Summer Checkin</span>
+            <span className="text-[15px] tracking-wide">自习室</span>
           </Link>
         <div className="flex items-center gap-3">
           <GithubLink />
@@ -67,8 +67,8 @@ export function Hero() {
 
           {/* 主标题 — 双色：Summer 白 / Checkin 主题绿 */}
           <h1 className="text-[44px] font-bold leading-[1.02] tracking-tight sm:text-5xl md:text-7xl lg:text-[88px]">
-            <span>Summer </span>
-            <span className="text-primary">Checkin</span>
+            <span> 自习室 </span>
+            <span className="text-primary">todo</span>
           </h1>
 
           {/* 副标题 — VariableProximity 互动字体 */}
