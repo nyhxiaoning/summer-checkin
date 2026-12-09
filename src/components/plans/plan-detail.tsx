@@ -6,6 +6,9 @@ import type { PlanWithProgress, PlanTaskInfo, TaskStatus, TaskCategory } from "@
 const statusLabel: Record<string, string> = {
   active: "进行中", completed: "已完成", paused: "已暂停",
 };
+const taskStatusLabel: Record<TaskStatus, string> = {
+  done: "已完成", in_progress: "进行中", pending: "待开始", skipped: "已跳过",
+};
 
 const taskStatusMeta: Record<TaskStatus, { cls: string }> = {
   done:        { cls: "text-primary" },
@@ -67,19 +70,19 @@ interface Props {
 
 export function PlanDetail({ plan, tasks, tasksStats }: Props) {
   const isCompleted = plan.progress >= 100;
-  const tasksByWeek = groupBy(tasks, (t) => t.weekNumber ?? 0);
+  const tasksByWeek = groupBy(tasks, (t) => t.weekNumber ?? -1);
 
   return (
     <div className="space-y-6">
       {/* 头部卡片 */}
-      <div className="surface relative overflow-hidden">
+      <div className="relative overflow-hidden rounded-xl border border-border bg-card text-card-foreground shadow-sm">
         <div className={`h-1 w-full ${isCompleted ? "bg-primary" : "bg-primary"}`} />
 
-        <div className="p-6 space-y-5">
+        <div className="space-y-5 p-5 sm:p-6">
           {/* 标题行 */}
           <div className="flex items-start justify-between gap-4">
             <div className="flex-1 min-w-0">
-              <div className="flex items-center gap-2 mb-1">
+              <div className="mb-1 flex flex-wrap items-center gap-2">
                 <span className="inline-flex items-center gap-1 text-[11px] font-medium text-primary">
                   <span className={`h-1.5 w-1.5 rounded-full ${isCompleted ? "bg-primary" : "bg-primary"}`} />
                   {statusLabel[plan.status] ?? statusLabel.active}
@@ -100,7 +103,7 @@ export function PlanDetail({ plan, tasks, tasksStats }: Props) {
             </div>
             <Link
               href={`/plans/${plan.id}/edit`}
-              className="flex-shrink-0 inline-flex items-center gap-1 rounded-lg border px-3 py-1.5 text-xs font-medium text-muted-foreground hover:text-foreground hover:border-white/20 transition-colors"
+              className="inline-flex shrink-0 items-center gap-1 rounded-lg border border-border px-3 py-1.5 text-xs font-medium text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
             >
               <IconPencil className="h-3.5 w-3.5" />
               编辑
@@ -137,7 +140,7 @@ export function PlanDetail({ plan, tasks, tasksStats }: Props) {
           </div>
 
           {/* 统计小格 */}
-          <div className="grid grid-cols-2 border-y border-white/8">
+          <div className="grid grid-cols-2 border-y border-border">
             <StatTile icon={IconCheckCircle} label="完成任务" value={`${tasksStats.done} / ${tasksStats.total}`} colorClass="bg-primary/10 text-primary" />
             <StatTile icon={IconLightning} label="进行中" value={`${tasksStats.inProgress}`} colorClass="bg-primary/10 text-primary" />
           </div>
@@ -155,8 +158,8 @@ export function PlanDetail({ plan, tasks, tasksStats }: Props) {
           <div className="space-y-5">
             {Object.entries(tasksByWeek).map(([week, weekTasks]) => (
               <div key={week} className="space-y-2">
-                <span className="text-[11px] font-medium text-muted-foreground uppercase tracking-wider">
-                  第 {week} 周
+                <span className="text-[11px] font-medium uppercase tracking-wider text-muted-foreground">
+                  {Number(week) < 0 ? "阶段未设置" : `第 ${week} 周`}
                 </span>
                 <div className="space-y-1.5">
                   {weekTasks.map((task) => {
@@ -164,7 +167,7 @@ export function PlanDetail({ plan, tasks, tasksStats }: Props) {
                     return (
                       <div
                         key={task.id}
-                        className={`flex items-start gap-3 rounded-md border border-white/7 border-l-2 bg-black/10 px-3 py-2.5 ${priorityBorder[task.priority] ?? "border-l-primary"} ${task.status === "skipped" ? "opacity-50" : ""}`}
+                        className={`flex min-w-0 flex-col gap-2 rounded-lg border border-border border-l-2 bg-background/70 px-3 py-3 sm:flex-row sm:items-start sm:gap-3 ${priorityBorder[task.priority] ?? "border-l-primary"} ${task.status === "skipped" ? "opacity-60" : ""}`}
                       >
                         {task.status === "done" ? (
                           <IconCheckCircle className="h-4 w-4 mt-0.5 flex-shrink-0 text-primary" />
@@ -174,13 +177,14 @@ export function PlanDetail({ plan, tasks, tasksStats }: Props) {
                           <IconCircle className={`h-4 w-4 mt-0.5 flex-shrink-0 ${ts.cls}`} />
                         )}
                         <div className="flex-1 min-w-0">
-                          <div className="flex items-center gap-2">
-                            <span className={`text-[13px] font-medium ${task.status === "skipped" ? "line-through" : ""}`}>
+                          <div className="flex min-w-0 flex-wrap items-center gap-2">
+                            <span className={`min-w-0 break-words text-[13px] font-medium ${task.status === "skipped" ? "line-through" : ""}`}>
                               {task.title}
                             </span>
                             <span className="text-[10px] text-muted-foreground">
                               {categoryLabel[task.category] ?? "学习"}
                             </span>
+                            <span className={`text-[10px] ${ts.cls}`}>{taskStatusLabel[task.status]}</span>
                           </div>
                           {task.description && (
                             <p className="text-[11px] text-muted-foreground mt-0.5 line-clamp-1">
@@ -194,7 +198,7 @@ export function PlanDetail({ plan, tasks, tasksStats }: Props) {
                           )}
                         </div>
                         {task.status === "done" && task.completedAt && (
-                          <span className="text-[10px] text-muted-foreground flex-shrink-0">
+                          <span className="text-[10px] text-muted-foreground sm:ml-auto sm:shrink-0">
                             {format(new Date(task.completedAt), "M/d")}
                           </span>
                         )}
@@ -233,7 +237,7 @@ function StatTile({
   colorClass: string;
 }) {
   return (
-    <div className="flex items-center gap-2 border-l border-white/8 px-3 py-3 first:border-l-0">
+    <div className="flex items-center gap-2 border-l border-border px-3 py-3 first:border-l-0">
       <div className={`flex h-7 w-7 items-center justify-center rounded-md ${colorClass}`}>
         <Icon className="h-3.5 w-3.5" />
       </div>

@@ -8,13 +8,18 @@ import type { TodoInfo } from "@/types";
 import { cn } from "@/lib/utils";
 import { Tooltip, TooltipTrigger, TooltipContent } from "@/components/ui/tooltip";
 
-export function LocalTodoPanel() {
+export function LocalTodoPanel({ onNextTodoChange }: { onNextTodoChange?: (title: string | null) => void }) {
   const { todos, loaded, addTodo, toggleTodo, removeTodo, updateTitle } = useTodos();
   const [value, setValue] = useState("");
+  const nextTodoTitle = todos.find((todo) => !todo.completed)?.title ?? null;
+
+  useEffect(() => {
+    onNextTodoChange?.(nextTodoTitle);
+  }, [nextTodoTitle, onNextTodoChange]);
 
   if (!loaded) {
     return (
-      <div className="flex h-[520px] max-h-[62dvh] w-full items-center justify-center">
+      <div className="flex h-[420px] min-h-[420px] w-full items-center justify-center">
         <div className="size-5 animate-spin rounded-full border-2 border-primary/25 border-t-primary" />
       </div>
     );
@@ -44,8 +49,8 @@ export function LocalTodoPanel() {
   };
 
   return (
-    <section className="relative flex h-[520px] max-h-[62dvh] w-full min-w-0 shrink-0 flex-col overflow-hidden rounded-xl border border-white/[0.09] bg-[color-mix(in_srgb,var(--theme-background)_58%,transparent)] shadow-[0_18px_55px_rgba(0,0,0,0.16)] backdrop-blur-2xl">
-      <div className="pointer-events-none absolute inset-x-0 top-0 h-20 bg-gradient-to-b from-primary/[0.055] to-transparent" />
+    <section className="relative flex h-[420px] min-w-0 flex-col overflow-hidden rounded-2xl border border-border bg-card shadow-sm">
+      <div className="pointer-events-none absolute inset-x-0 top-0 h-20 bg-gradient-to-b from-primary/[0.07] to-transparent" />
 
       {/* 标题与进度 */}
       <header className="relative flex items-center justify-between px-4 pb-3 pt-4">
@@ -54,10 +59,8 @@ export function LocalTodoPanel() {
             <ListChecks className="size-4" weight="duotone" />
           </div>
           <div className="min-w-0 leading-tight">
-            <h3 className="truncate text-[13px] font-semibold text-foreground">今日待办</h3>
-            <p className="mt-1 text-[10px] text-muted-foreground/65">
-              {total === 0 ? "从一件小事开始" : active.length > 0 ? `${active.length} 件等待完成` : "清单已经完成"}
-            </p>
+            <h3 className="truncate text-[13px] font-semibold text-foreground">自习清单</h3>
+            <p className="mt-1 text-[10px] text-muted-foreground/65">个人清单 · 不绑定日期</p>
           </div>
         </div>
         <div className="flex shrink-0 items-baseline gap-1 tabular-nums">
@@ -66,7 +69,7 @@ export function LocalTodoPanel() {
         </div>
       </header>
 
-      <div className="mx-4 h-px overflow-hidden bg-white/[0.07]">
+      <div className="mx-4 h-px overflow-hidden bg-border">
         <motion.div
           className="h-full bg-primary"
           initial={{ width: 0 }}
@@ -77,7 +80,7 @@ export function LocalTodoPanel() {
 
       {/* 快速添加 */}
       <div className="px-3 pb-2 pt-3">
-        <div className="group flex h-10 items-center gap-2 rounded-lg border border-white/[0.08] bg-black/[0.08] px-3 transition-colors focus-within:border-primary/30 focus-within:bg-black/[0.12]">
+        <div className="group flex h-10 items-center gap-2 rounded-lg border border-input bg-background/70 px-3 transition-colors focus-within:border-primary/50 focus-within:bg-background">
           <Plus className="size-3.5 shrink-0 text-muted-foreground/40 transition-colors group-focus-within:text-primary" weight="bold" />
           <input
             type="text"
@@ -201,7 +204,7 @@ function TodoItem({
       }}
       className={cn(
         "group mb-0.5 flex min-h-9 cursor-pointer items-center gap-2.5 rounded-lg px-2.5 py-1.5 outline-none transition-colors",
-        "hover:bg-white/[0.045] focus-visible:bg-white/[0.05] focus-visible:ring-1 focus-visible:ring-primary/25"
+        "hover:bg-muted/70 focus-visible:bg-muted/70 focus-visible:ring-1 focus-visible:ring-primary/25"
       )}
     >
       {editing ? (
@@ -222,7 +225,7 @@ function TodoItem({
           }}
           onBlur={saveEdit}
           aria-label={`编辑待办：${todo.title}`}
-          className="min-w-0 flex-1 rounded-md border border-primary/30 bg-black/[0.12] px-2 py-1 text-xs text-foreground outline-none focus:border-primary/50"
+          className="min-w-0 flex-1 rounded-md border border-primary/30 bg-background px-2 py-1 text-xs text-foreground outline-none focus:border-primary/50"
         />
       ) : (
         <>
@@ -264,7 +267,7 @@ function TodoItem({
               startEdit();
             }}
             aria-label={`编辑待办：${todo.title}`}
-            className="flex size-6 shrink-0 items-center justify-center rounded-md text-muted-foreground/20 opacity-0 transition-all hover:bg-white/[0.05] hover:text-foreground/60 group-hover:opacity-100 focus-visible:opacity-100"
+            className="flex size-6 shrink-0 items-center justify-center rounded-md text-muted-foreground/65 opacity-100 transition-all hover:bg-muted hover:text-foreground sm:opacity-0 sm:group-hover:opacity-100 sm:focus-visible:opacity-100"
           >
             <PencilSimple className="size-3" />
           </button>
@@ -277,7 +280,7 @@ function TodoItem({
               onRemove();
             }}
             aria-label={`删除待办：${todo.title}`}
-            className="flex size-6 shrink-0 items-center justify-center rounded-md text-muted-foreground/20 opacity-0 transition-all hover:bg-white/[0.05] hover:text-foreground/60 group-hover:opacity-100 focus-visible:opacity-100"
+            className="flex size-6 shrink-0 items-center justify-center rounded-md text-muted-foreground/65 opacity-100 transition-all hover:bg-muted hover:text-foreground sm:opacity-0 sm:group-hover:opacity-100 sm:focus-visible:opacity-100"
           >
             <Trash className="size-3" />
           </button>

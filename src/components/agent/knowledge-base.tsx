@@ -228,7 +228,7 @@ export function KnowledgeBase() {
   return (
     <div className="flex h-full flex-col">
       {/* ── 上传区 ── */}
-      <div className="border-b border-white/10 p-4">
+      <div className="border-b border-border p-4">
         <div
           onDragOver={(e) => {
             e.preventDefault();
@@ -240,18 +240,18 @@ export function KnowledgeBase() {
             "rounded-lg border-2 border-dashed p-4 text-center transition",
             dragOver
               ? "border-primary/60 bg-primary/6"
-              : "border-white/12 hover:border-white/20"
+              : "border-border hover:border-primary/45"
           )}
         >
           {uploading ? (
             <div className="flex flex-col items-center gap-2 py-2">
               <Spinner className="size-5 animate-spin text-primary" />
-              <span className="text-xs text-white/50">处理中…</span>
+              <span className="text-xs text-muted-foreground">处理中…</span>
             </div>
           ) : (
             <>
-              <Upload className="mx-auto mb-2 size-5 text-white/30" />
-              <p className="text-xs text-white/50">
+              <Upload className="mx-auto mb-2 size-5 text-primary/70" />
+              <p className="text-xs text-muted-foreground">
                 拖拽文件到此处，或点击下方按钮
               </p>
               <div className="mt-3 flex items-center justify-center gap-2">
@@ -269,7 +269,7 @@ export function KnowledgeBase() {
                 <Button
                   size="sm"
                   variant="outline"
-                  className="h-7 gap-1 border-white/15 text-[11px] text-white/60 hover:bg-white/8"
+                  className="h-8 gap-1 border-border text-[11px] text-foreground/80 hover:bg-muted"
                   onClick={() => fileRef.current?.click()}
                 >
                   <File className="size-3" />
@@ -278,14 +278,14 @@ export function KnowledgeBase() {
                 <Button
                   size="sm"
                   variant="outline"
-                  className="h-7 gap-1 border-white/15 text-[11px] text-white/60 hover:bg-white/8"
+                  className="h-8 gap-1 border-border text-[11px] text-foreground/80 hover:bg-muted"
                   onClick={() => setPasteOpen(!pasteOpen)}
                 >
                   <FileText className="size-3" />
                   粘贴文本
                 </Button>
               </div>
-              <p className="mt-2 text-[10px] text-white/25">
+              <p className="mt-2 text-[10px] text-muted-foreground">
                 支持 .txt .md .pdf .docx，单文件 ≤ {MAX_FILE_BYTES / (1024 * 1024)} MB
               </p>
             </>
@@ -294,12 +294,12 @@ export function KnowledgeBase() {
 
         {/* 文本粘贴区 */}
         {pasteOpen && (
-          <div className="mt-3 space-y-2 rounded-lg border border-white/10 bg-white/4 p-3">
+          <div className="mt-3 space-y-2 rounded-lg border border-border bg-card p-3">
             <div className="flex items-center justify-between">
-              <span className="text-xs text-white/60">粘贴文本</span>
+              <span className="text-xs font-medium text-foreground">粘贴文本</span>
               <button
                 onClick={() => setPasteOpen(false)}
-                className="text-white/30 hover:text-white"
+                className="text-muted-foreground hover:text-foreground"
               >
                 <X className="size-3" />
               </button>
@@ -308,18 +308,18 @@ export function KnowledgeBase() {
               value={pasteName}
               onChange={(e) => setPasteName(e.target.value)}
               placeholder="文档名称（可选）"
-              className="w-full rounded-md border border-white/10 bg-white/5 px-2.5 py-1.5 text-xs text-white placeholder:text-white/25 focus:border-primary/40 focus:outline-none"
+              className="w-full rounded-md border border-input bg-background px-2.5 py-2 text-sm text-foreground placeholder:text-muted-foreground focus:border-primary/50 focus:outline-none"
             />
             <Textarea
               value={pasteText}
               onChange={(e) => setPasteText(e.target.value)}
               placeholder="在此粘贴 Markdown 或纯文本…"
-              className="min-h-24 resize-none border-white/10 bg-white/5 text-xs focus-visible:ring-primary/30"
+              className="min-h-24 resize-none bg-background text-sm focus-visible:ring-primary/30"
               disabled={uploading}
             />
             <Button
               size="sm"
-              className="h-7 w-full gap-1 bg-primary text-[11px] text-primary-foreground hover:bg-primary/90"
+              className="h-9 w-full gap-1 bg-primary text-xs text-primary-foreground hover:bg-primary/90"
               onClick={submitPaste}
               disabled={uploading || !pasteText.trim()}
             >
@@ -333,12 +333,12 @@ export function KnowledgeBase() {
       {/* ── 文档列表 ── */}
       <div className="min-h-0 flex-1 overflow-y-auto thin-scrollbar">
         <div className="flex items-center justify-between px-4 pb-2 pt-4">
-          <p className="text-[11px] font-medium text-white/38">
-            文档列表
+          <p className="text-[11px] font-medium text-foreground/80">
+            已整理的资料
           </p>
-          <span className="text-[10px] text-white/25">
+          <span className="text-[10px] text-muted-foreground">
             {loading ? (
-              <Skeleton className="h-2.5 w-6 bg-white/8" aria-hidden="true" />
+              <Skeleton className="h-2.5 w-6" aria-hidden="true" />
             ) : (
               `${docs.length} 个`
             )}
@@ -350,22 +350,22 @@ export function KnowledgeBase() {
             {Array.from({ length: 5 }).map((_, index) => (
               <div
                 key={index}
-                className="flex items-start gap-3 rounded-lg border border-white/6 bg-white/3 p-3"
+                className="flex items-start gap-3 rounded-lg border border-border bg-card p-3"
               >
-                <Skeleton className="size-8 shrink-0 rounded-md bg-white/8" />
+                <Skeleton className="size-8 shrink-0 rounded-md" />
                 <div className="min-w-0 flex-1 space-y-2">
                   <Skeleton
-                    className="h-3 bg-white/8"
+                    className="h-3"
                     style={{ width: `${55 + ((index * 13) % 35)}%` }}
                   />
-                  <Skeleton className="h-2.5 w-2/5 bg-white/5" />
+                  <Skeleton className="h-2.5 w-2/5" />
                 </div>
               </div>
             ))}
           </div>
         ) : docs.length === 0 ? (
-          <p className="px-4 py-12 text-center text-xs text-white/32">
-            还没有上传任何文档
+          <p className="px-4 py-12 text-center text-xs leading-6 text-muted-foreground">
+            还没有整理资料
             <br />
             上传文档后 AI 可以直接基于它们回答
           </p>
@@ -374,16 +374,16 @@ export function KnowledgeBase() {
             {docs.map((doc) => (
               <div
                 key={doc.sourceName}
-                className="group flex items-start gap-3 rounded-lg border border-white/6 bg-white/3 p-3 hover:border-white/10"
+                className="group flex items-start gap-3 rounded-lg border border-border bg-card p-3 transition-colors hover:border-primary/35 hover:bg-muted/70"
               >
-                <div className="flex size-8 shrink-0 items-center justify-center rounded-md bg-white/8 text-white/40">
+                <div className="flex size-8 shrink-0 items-center justify-center rounded-md bg-primary/10 text-primary">
                   <File className="size-4" />
                 </div>
                 <div className="min-w-0 flex-1">
-                  <p className="truncate text-xs font-medium text-white/78">
+                  <p className="truncate text-xs font-medium text-foreground">
                     {doc.sourceName}
                   </p>
-                  <p className="mt-0.5 flex items-center gap-2 text-[10px] text-white/35">
+                  <p className="mt-0.5 flex items-center gap-2 text-[10px] text-muted-foreground">
                     <span>{typeLabel[doc.sourceType] ?? doc.sourceType}</span>
                     <span>{formatChars(doc.totalChars)}</span>
                     <span>{timeAgo(doc.createdAt)}</span>
@@ -395,7 +395,7 @@ export function KnowledgeBase() {
                       <TooltipTrigger render={
                         <button
                           onClick={() => viewDoc(doc)}
-                          className="rounded p-1 text-white/25 opacity-0 transition hover:bg-white/10 hover:text-primary group-hover:opacity-100"
+                          className="rounded p-2 text-muted-foreground opacity-70 transition hover:bg-primary/10 hover:text-primary md:p-1 md:opacity-0 md:group-hover:opacity-100"
                           aria-label="查看文档"
                         />
                       }>
@@ -408,7 +408,7 @@ export function KnowledgeBase() {
                     <TooltipTrigger render={
                       <button
                         onClick={() => deleteDoc(doc.sourceName)}
-                        className="rounded p-1 text-white/20 opacity-0 transition hover:bg-white/10 hover:text-red-300 group-hover:opacity-100"
+                        className="rounded p-2 text-muted-foreground opacity-70 transition hover:bg-destructive/10 hover:text-destructive md:p-1 md:opacity-0 md:group-hover:opacity-100"
                         aria-label="删除文档"
                       />
                     }>

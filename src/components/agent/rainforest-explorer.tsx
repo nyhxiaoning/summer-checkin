@@ -529,10 +529,10 @@ export function RainforestExplorer({ initialPlanner = false }: { initialPlanner?
 
           <aside className={cn("rainforest-panel rainforest-panel--right", mobilePanel !== "knowledge" && "rainforest-panel--mobile-hidden")}>
             {/* ── 右面板：知识库（计划生成直接在对话里和 AI 说） ── */}
-            <div className="flex h-16 items-center justify-between border-b border-white/10 px-4">
+            <div className="flex h-16 items-center justify-between border-b border-border bg-background/80 px-4">
               <div className="flex items-center gap-2">
-                <Files className="size-4 text-white/60" />
-                <span className="text-sm font-semibold">知识库</span>
+                <Files className="size-4 text-primary" />
+                <span className="text-sm font-semibold text-foreground">知识库</span>
               </div>
             </div>
             <div className="min-h-0 flex-1 overflow-y-auto thin-scrollbar" key="knowledge">

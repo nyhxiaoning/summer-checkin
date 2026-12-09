@@ -33,7 +33,7 @@ export function PasswordForm() {
 
   return (
     <Card className="surface overflow-hidden">
-      <CardHeader className="border-b border-white/8 px-5 py-4">
+      <CardHeader className="border-b border-border px-5 py-4">
         <CardTitle className="text-sm">修改密码</CardTitle>
       </CardHeader>
       <CardContent className="p-5 md:p-6">

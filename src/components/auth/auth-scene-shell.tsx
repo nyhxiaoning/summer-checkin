@@ -15,8 +15,6 @@ interface SceneAuthVisual {
   imageSrc?: string;
   /** 视频/图片 上的遮罩渐变，保证文字可读 */
   overlayGradient: string;
-  /** 移动端遮罩浓度（移动端素材直接平铺，遮罩更重） */
-  mobileOverlayClass: string;
   /** 左栏 hero 标题颜色（为了匹配场景氛围） */
   heroHeadingAccent: string;
   /** slogan 文字颜色 */
@@ -30,7 +28,6 @@ const SCENE_VISUALS: Record<SceneType, SceneAuthVisual> = {
     wrapperBg: "bg-[#06150f]",
     imageSrc: "/rain.webp",
     overlayGradient: "from-[#06150f]/72 via-[#06150f]/48 to-[#06150f]/82",
-    mobileOverlayClass: "bg-[#06150f]/85",
     heroHeadingAccent: "text-primary",
     heroSloganClass: "text-white/60",
     heroMutedClass: "text-white/40",
@@ -39,7 +36,6 @@ const SCENE_VISUALS: Record<SceneType, SceneAuthVisual> = {
     wrapperBg: "bg-[#0c1a28]",
     imageSrc: "/snow.webp",
     overlayGradient: "from-[#0c1a28]/70 via-[#0c1a28]/42 to-[#0c1a28]/86",
-    mobileOverlayClass: "bg-[#0c1a28]/88",
     heroHeadingAccent: "text-[#d4e2f0]",
     heroSloganClass: "text-white/52",
     heroMutedClass: "text-white/36",
@@ -48,7 +44,6 @@ const SCENE_VISUALS: Record<SceneType, SceneAuthVisual> = {
     wrapperBg: "bg-[#1f2736]",
     imageSrc: "/cloud.webp",
     overlayGradient: "from-[#1f2736]/70 via-[#1f2736]/44 to-[#1f2736]/84",
-    mobileOverlayClass: "bg-[#1f2736]/88",
     heroHeadingAccent: "text-[#e0d4b8]",
     heroSloganClass: "text-white/52",
     heroMutedClass: "text-white/34",
@@ -181,27 +176,9 @@ export function AuthSceneShell({ children }: { children: React.ReactNode }) {
 
       {/* 右侧 — 表单（窄列）。bg-background 读自 [data-scene] 对应主题 CSS 变量 */}
       <section className="relative flex min-h-[100dvh] w-full items-center overflow-hidden bg-background lg:w-[480px] lg:shrink-0 xl:w-[520px]">
-        {/* 移动端背景素材（与左侧同风格） */}
-        {vis.videoSrc ? (
-          <video
-            autoPlay
-            muted
-            loop
-            playsInline
-            className="absolute inset-0 h-full w-full object-cover lg:hidden"
-          >
-            <source src={vis.videoSrc} type="video/mp4" />
-          </video>
-        ) : vis.imageSrc ? (
-          <div
-            className="absolute inset-0 h-full w-full bg-cover bg-center bg-no-repeat lg:hidden"
-            style={{ backgroundImage: `url("${vis.imageSrc}")` }}
-          />
-        ) : null}
-        <div className={`absolute inset-0 ${vis.mobileOverlayClass} lg:hidden`} />
 
         {/* Mobile logo */}
-        <Link href="/" className="absolute left-6 top-6 z-20 inline-flex items-center gap-2 text-sm font-semibold text-white lg:hidden">
+        <Link href="/" className="absolute left-6 top-6 z-20 inline-flex items-center gap-2 text-sm font-semibold text-foreground lg:hidden">
           <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-primary text-primary-foreground">
             <Leaf className="size-4" weight="fill" />
           </span>

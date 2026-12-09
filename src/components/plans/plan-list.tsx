@@ -15,13 +15,24 @@ export function PlanList({ plans }: { plans: PlanWithProgress[] }) {
     setSelected((prev) => (prev ? { ...prev, name } : prev));
   };
 
+  const activePlans = plans.filter((plan) => plan.status === "active");
+  const otherPlans = plans.filter((plan) => plan.status !== "active");
+
   return (
     <>
-      <div className="grid grid-cols-1 gap-3 lg:grid-cols-2">
-        {plans.map((plan) => (
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
+        {activePlans.map((plan) => (
           <PlanCard key={plan.id} plan={plan} onProgress={setSelected} />
         ))}
       </div>
+      {otherPlans.length > 0 && (
+        <section className="mt-8" aria-labelledby="other-plans-title">
+          <h3 id="other-plans-title" className="mb-3 text-sm font-medium text-muted-foreground">已完成与暂停</h3>
+          <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
+            {otherPlans.map((plan) => <PlanCard key={plan.id} plan={plan} onProgress={setSelected} />)}
+          </div>
+        </section>
+      )}
       <PlanDrawer
         plan={selected}
         onClose={() => setSelected(null)}

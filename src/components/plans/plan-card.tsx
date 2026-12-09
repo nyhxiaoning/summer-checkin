@@ -33,17 +33,17 @@ export function PlanCard({ plan, onProgress }: { plan: PlanWithProgress; onProgr
 
   return (
     <>
-      <article onClick={() => router.push(`/plans/${plan.id}/studio`)} className="product-row group relative flex min-h-60 cursor-pointer flex-col overflow-hidden rounded-lg border border-white/9 bg-[var(--surface-panel-bg)] p-5 backdrop-blur-xl">
+      <article onClick={() => router.push(`/plans/${plan.id}/studio`)} className="product-row group relative flex min-h-60 min-w-0 cursor-pointer flex-col overflow-hidden rounded-xl border border-border bg-card p-5 shadow-sm transition-shadow hover:shadow-md">
         <div className="flex items-center justify-between gap-3">
           <span className="inline-flex items-center gap-1.5 text-[11px] font-medium text-primary">
             <span className="size-1.5 rounded-full bg-primary shadow-[0_0_10px_color-mix(in_srgb,var(--theme-primary)_55%,transparent)]" />
-            {plan.progress >= 100 ? "已完成" : "进行中"}
+            {plan.status === "completed" ? "已完成" : plan.status === "paused" ? "已暂停" : "进行中"}
           </span>
           <button
             type="button"
             aria-label="删除计划"
             onClick={(e) => { e.stopPropagation(); setDeleteOpen(true); }}
-            className="flex size-8 items-center justify-center rounded-md text-muted-foreground/60 transition hover:bg-red-500/12 hover:text-red-400"
+            className="flex size-8 items-center justify-center rounded-md text-muted-foreground transition hover:bg-red-500/12 hover:text-red-400 sm:opacity-60 sm:group-hover:opacity-100 sm:group-focus-within:opacity-100"
           >
             <Trash className="size-4" />
           </button>
@@ -55,18 +55,18 @@ export function PlanCard({ plan, onProgress }: { plan: PlanWithProgress; onProgr
           <p className="line-clamp-2">{plan.goal || plan.description || "还没有填写具体目标，打开计划继续完善。"}</p>
         </div>
 
-        <div className="mt-5 flex-1 border-t border-white/8 pt-4">
+        <div className="mt-5 flex-1 border-t border-border pt-4">
           <div className="flex items-end justify-between gap-3">
             <div><p className="text-[10px] uppercase text-muted-foreground/60">Progress</p><p className="mt-0.5 text-3xl font-semibold tabular-nums text-foreground">{plan.progress}<span className="ml-0.5 text-sm font-normal text-muted-foreground/60">%</span></p></div>
             <p className="pb-1 text-xs tabular-nums text-muted-foreground/70">{plan.completedTasks} / {plan.totalTasks} 项任务</p>
           </div>
-          <div className="mt-3 h-px overflow-hidden bg-white/10"><div className="h-full bg-primary transition-[width] duration-700" style={{ width: `${plan.progress}%` }} /></div>
+          <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-muted"><div className="h-full rounded-full bg-primary transition-[width] duration-700" style={{ width: `${plan.progress}%` }} /></div>
         </div>
 
-        <div className="mt-4 flex items-center justify-between border-t border-white/8 pt-3">
+        <div className="mt-4 flex items-center justify-between border-t border-border pt-3">
           <button
             onClick={(e) => { e.stopPropagation(); onProgress?.(plan); }}
-            className="flex items-center gap-1.5 rounded-md px-2 py-1.5 text-xs font-medium text-muted-foreground transition hover:bg-white/6 hover:text-foreground"
+            className="flex items-center gap-1.5 rounded-md px-2 py-1.5 text-xs font-medium text-muted-foreground transition hover:bg-accent hover:text-foreground"
           >
             <ListChecks className="size-4 text-primary" weight="bold" />
             任务清单
@@ -82,7 +82,7 @@ export function PlanCard({ plan, onProgress }: { plan: PlanWithProgress; onProgr
       </article>
 
       <Dialog open={deleteOpen} onOpenChange={setDeleteOpen}>
-        <DialogContent className="border border-white/12 bg-background/95 text-foreground backdrop-blur-xl">
+        <DialogContent className="border border-border bg-card text-card-foreground shadow-xl">
           <DialogHeader><DialogTitle>删除这个计划？</DialogTitle><DialogDescription>“{plan.name}”删除后无法恢复，关联打卡记录会保留。</DialogDescription></DialogHeader>
           <DialogFooter><Button variant="outline" onClick={() => setDeleteOpen(false)}>取消</Button><Button onClick={handleDelete} disabled={deleting}>{deleting ? "删除中..." : "确认删除"}</Button></DialogFooter>
         </DialogContent>

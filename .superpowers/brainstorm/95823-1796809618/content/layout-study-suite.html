@@ -1,0 +1,30 @@
+<h2>自习图书馆：整套页面布局</h2>
+<p class="subtitle">建议保留统一的顶部导航与暖纸色工作区。下面按页面展示主要信息顺序；请重点看“每天回来先看到什么”。</p>
+
+<div class="mockup">
+  <div class="mockup-header">桌面端 · 统一框架（各页面共享）</div>
+  <div class="mockup-body" style="background:#f3f0e7;color:#24382e;padding:0">
+    <div style="height:42px;background:#244638;color:#f5f2e8;padding:0 16px;display:flex;align-items:center;justify-content:space-between;font-size:11px"><b>◉ Summer Study</b><span>学习总览　　学习计划　　专注自习　　学习复盘</span><span>连续 12 天　头像</span></div>
+    <div style="padding:14px 18px;background:#e9e5d9;font-size:10px;color:#657368">当前位置　/　学习总览</div>
+    <div style="padding:18px;max-width:850px;margin:auto">
+      <div style="font-family:Georgia,serif;font-size:23px;margin-bottom:4px">把今天的一小步走稳。</div><div style="font-size:10px;color:#6f7b70;margin-bottom:14px">周二，12 月 9 日 · 你的节奏比昨天更重要</div>
+      <div style="display:grid;grid-template-columns:1.5fr 1fr;gap:12px">
+        <div style="background:#fffdf7;border:1px solid #e4dfd2;border-radius:12px;padding:14px"><small>今日学习清单　　2 / 4</small><div style="margin-top:10px;font-size:11px;line-height:2.2">✓　复习昨日笔记　15 分钟<br>✓　数学错题整理　20 分钟<br>○　英语听力练习　25 分钟<br>○　阅读一章　30 分钟</div></div>
+        <div style="background:#e4ebe0;border-radius:12px;padding:14px"><small>下一步 · 英语听力</small><div style="font:20px Georgia;margin:10px 0">25 分钟专注</div><button class="mock-button" style="background:#42664f;color:white">进入专注自习</button><div style="font-size:10px;margin-top:10px">本周已专注 3 小时 20 分</div></div>
+        <div style="grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:12px">
+          <div style="background:#fffdf7;border:1px solid #e4dfd2;border-radius:12px;padding:13px"><b style="font-size:11px">本周计划</b><p style="font-size:10px;color:#69756a">考试复习 · 第 2 阶段　　6 / 10 项</p><div style="height:5px;background:#e8e8dc;border-radius:8px"><div style="height:5px;width:60%;background:#769276;border-radius:8px"></div></div></div>
+          <div style="background:#fffdf7;border:1px solid #e4dfd2;border-radius:12px;padding:13px"><b style="font-size:11px">坚持记录</b><p style="font-size:10px;color:#69756a">连续学习 12 天　·　本月 18 / 22 天</p><div style="font-size:10px;color:#56735d">一　二　三　四　五　六　日　 ●　●　○　○　○　○　○</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="section" style="margin-top:18px">
+  <h3>页面分工</h3>
+  <div class="options">
+    <div class="option" data-choice="overview-first" onclick="toggleSelect(this)"><div class="letter">1</div><div class="content"><h3>学习总览</h3><p>今日清单与“开始下一项”放首屏；下方展示计划、本周专注和坚持记录。其他页面不重复堆叠全部数据。</p></div></div>
+    <div class="option" data-choice="plans-focus-stats" onclick="toggleSelect(this)"><div class="letter">2</div><div class="content"><h3>计划 · 专注 · 复盘</h3><p>计划页按阶段和任务顺序推进；专注页突出计时器、当前任务和轻量待办；复盘页先看周/月趋势，再下钻到日历与记录。</p></div></div>
+  </div>
+</div>
+<p class="subtitle">点选上面信息层级，或直接告诉我需要调整的部分（例如：总览首屏、导航名称、专注页极简程度、手机端优先级）。</p>

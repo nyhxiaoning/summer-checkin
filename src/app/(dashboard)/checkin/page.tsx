@@ -86,9 +86,9 @@ export default async function CheckinPage() {
   });
 
   return (
-    <div className="relative h-[100dvh] w-full overflow-hidden">
+    <div className="relative flex min-h-[100dvh] w-full flex-col overflow-x-hidden md:block md:h-[100dvh] md:overflow-hidden">
       {/* ── 3D 小岛（透明背景，融入全局背景） ── */}
-      <div className="absolute inset-0">
+      <div className="relative h-[44svh] min-h-[300px] shrink-0 md:absolute md:inset-0 md:h-auto md:min-h-0">
         <LearningIsland
           totalCheckins={totalCheckins}
           streak={streak}
@@ -98,29 +98,29 @@ export default async function CheckinPage() {
       </div>
 
       {/* 顶部渐变遮罩（轻量，仅保证文字可读） */}
-      <div className="pointer-events-none absolute inset-x-0 top-0 z-10 h-36 bg-gradient-to-b from-background/85 to-transparent" />
+      <div className="pointer-events-none absolute inset-x-0 top-0 z-10 hidden h-36 bg-gradient-to-b from-background/85 to-transparent md:block" />
 
       {/* ── 顶部：标题 + 统计 ── */}
-      <div className="absolute inset-x-0 top-0 z-20 flex items-start justify-between gap-4 px-4 pt-24 md:px-10 md:pt-24">
-        <div className="flex flex-col gap-3">
+      <div className="relative z-20 -mt-2 flex items-start justify-between gap-3 px-4 pb-4 md:absolute md:inset-x-0 md:top-0 md:mt-0 md:gap-4 md:px-10 md:pt-24">
+        <div className="flex min-w-0 flex-col gap-3">
           <div>
             <p className="product-eyebrow whitespace-nowrap">
               {todayDate}
             </p>
-            <h1 className="mt-2 text-2xl font-semibold text-white md:text-3xl">
+            <h1 className="mt-2 text-2xl font-semibold text-foreground md:text-3xl">
               小岛
             </h1>
           </div>
           <SceneSelector />
         </div>
-        <div className="surface grid grid-cols-3 overflow-hidden">
+        <div className="surface grid shrink-0 grid-cols-3 overflow-hidden">
           {[
             { label: "持续来访", value: streak, unit: "天" },
             { label: "岛龄", value: totalCheckins, unit: "天" },
             { label: "本周足迹", value: weekCheckins.length, unit: "天" },
           ].map((item) => (
-            <div key={item.label} className="min-w-16 border-l border-white/8 px-2.5 py-2 text-center first:border-l-0 md:min-w-24 md:px-4 md:py-2.5">
-              <p className="truncate text-[9px] text-white/36 md:text-[10px]">{item.label}</p>
+            <div key={item.label} className="min-w-0 border-l border-border px-2 py-2 text-center first:border-l-0 md:min-w-24 md:px-4 md:py-2.5">
+              <p className="truncate text-[9px] text-muted-foreground md:text-[10px]">{item.label}</p>
               <p className="text-lg font-semibold tabular-nums text-foreground md:text-xl">
                 {item.value}
                 <span className="ml-0.5 text-xs font-normal text-muted-foreground">{item.unit}</span>
@@ -131,15 +131,15 @@ export default async function CheckinPage() {
       </div>
 
       {/* ── 底部：热力图 + 签到 融合面板 ── */}
-      <div className="absolute inset-x-0 bottom-0 z-20">
-        <div className="pointer-events-none h-16 bg-gradient-to-t from-background/70 to-transparent" />
+      <div className="relative z-20 mt-auto md:absolute md:inset-x-0 md:bottom-0">
+        <div className="pointer-events-none hidden h-16 bg-gradient-to-t from-background/70 to-transparent md:block" />
 
-        <div className="border-t border-white/[0.06] bg-background/75 backdrop-blur-4xl">
+        <div className="border-t border-border bg-background/95 backdrop-blur-xl md:bg-background/75 md:backdrop-blur-4xl">
           <div className="mx-auto flex max-w-[1440px] flex-col gap-5 px-4 py-5 md:flex-row md:items-end md:gap-8 md:px-10 md:py-6">
             {/* 左侧：热力图 */}
-            <div className="flex-1 overflow-hidden">
+            <div className="min-w-0 flex-1 overflow-hidden">
               <FootprintHeading exploredDays={checkedInDays.size} longestStreak={longestStreak} />
-              <div className="overflow-x-auto pb-1">
+              <div className="max-w-full overflow-x-auto pb-1">
                 <Heatmap data={heatmapData} year={now.getFullYear()} compact />
               </div>
             </div>

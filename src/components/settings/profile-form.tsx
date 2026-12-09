@@ -25,7 +25,7 @@ export function ProfileForm({ user }: { user: { name: string; bio: string | null
 
   return (
     <Card className="surface overflow-hidden">
-      <CardHeader className="border-b border-white/8 px-5 py-4">
+      <CardHeader className="border-b border-border px-5 py-4">
         <CardTitle className="text-sm">个人资料</CardTitle>
       </CardHeader>
       <CardContent className="p-5 md:p-6">

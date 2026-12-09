@@ -397,14 +397,43 @@ export const FocusTimer = forwardRef<PomodoroHandle, FocusTimerProps>(function F
   const timeDisplay = `${String(displayMin).padStart(2, "0")}:${String(displaySec).padStart(2, "0")}`;
 
   if (immersive) {
-    return <span className="immersive-timer tabular-nums select-none cursor-default">{timeDisplay}</span>;
+    return (
+      <div className="flex flex-col items-center gap-8">
+        <div className="text-center">
+          <p className="mb-3 text-xs font-medium uppercase tracking-[0.18em] text-muted-foreground">
+            {mode === "focus" ? "专注中" : "休息中"} · 第 {round} 轮
+          </p>
+          <span className="immersive-timer tabular-nums select-none cursor-default">{timeDisplay}</span>
+        </div>
+        <div className="flex items-center gap-4">
+          <button
+            type="button"
+            onClick={isRunning ? pause : start}
+            aria-label={isRunning ? "暂停专注" : "继续专注"}
+            className="flex min-h-14 min-w-40 items-center justify-center gap-2 rounded-full bg-primary px-7 py-3 text-base font-semibold text-primary-foreground shadow-lg transition hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+          >
+            {isRunning ? <Pause className="size-5" weight="fill" /> : <Play className="size-5" weight="fill" />}
+            {isRunning ? "暂停" : "继续专注"}
+          </button>
+          <button
+            type="button"
+            onClick={skip}
+            aria-label="跳过当前阶段"
+            className="flex size-14 items-center justify-center rounded-full border border-border bg-card/80 text-foreground transition hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+          >
+            <SkipForward className="size-5" />
+          </button>
+        </div>
+        {completed > 0 && <p className="text-sm text-muted-foreground">已完成 {completed} 轮专注</p>}
+      </div>
+    );
   }
 
   return (
     <div className="flex flex-col items-center">
       <div className="relative">
         <svg width={SVG_SIZE} height={SVG_SIZE} className="-rotate-90" viewBox={`0 0 ${SVG_SIZE} ${SVG_SIZE}`}>
-          <circle cx={SVG_CENTER} cy={SVG_CENTER} r={RING_RADIUS} fill="none" stroke="rgba(255,255,255,0.06)" strokeWidth={5} />
+          <circle cx={SVG_CENTER} cy={SVG_CENTER} r={RING_RADIUS} fill="none" stroke="var(--border)" strokeWidth={5} />
           <motion.circle cx={SVG_CENTER} cy={SVG_CENTER} r={RING_RADIUS}
             fill="none" stroke="var(--theme-primary)" strokeWidth={5} strokeLinecap="round"
             strokeDasharray={CIRCUMFERENCE}
@@ -429,7 +458,7 @@ export const FocusTimer = forwardRef<PomodoroHandle, FocusTimerProps>(function F
         <Tooltip>
           <TooltipTrigger render={
             <button onClick={reset}
-              className="flex h-12 w-12 items-center justify-center rounded-full bg-white/5 text-muted-foreground transition-all hover:bg-white/10 hover:text-foreground"
+              className="flex h-12 w-12 items-center justify-center rounded-full bg-muted text-muted-foreground transition-all hover:bg-muted/80 hover:text-foreground"
               aria-label="重置" />
           }>
             <ArrowCounterClockwise className="h-5 w-5" />
@@ -461,7 +490,7 @@ export const FocusTimer = forwardRef<PomodoroHandle, FocusTimerProps>(function F
         <Tooltip>
           <TooltipTrigger render={
             <button onClick={skip}
-              className="flex h-12 w-12 items-center justify-center rounded-full bg-white/5 text-muted-foreground transition-all hover:bg-white/10 hover:text-foreground"
+              className="flex h-12 w-12 items-center justify-center rounded-full bg-muted text-muted-foreground transition-all hover:bg-muted/80 hover:text-foreground"
               aria-label="跳过" />
           }>
             <SkipForward className="h-5 w-5" />

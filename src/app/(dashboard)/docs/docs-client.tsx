@@ -127,7 +127,7 @@ export function DocsClient({ documents }: { documents: DocListItem[] }) {
         <button
           type="button"
           onClick={() => fileRef.current?.click()}
-          className="flex h-9 items-center gap-1.5 rounded-md border border-white/12 bg-white/[0.04] px-3.5 text-xs font-medium text-foreground transition hover:bg-white/[0.08]"
+          className="flex h-10 items-center gap-1.5 rounded-md border border-border bg-card px-3.5 text-xs font-medium text-foreground transition hover:bg-muted"
         >
           <UploadSimple className="size-4" />
           导入 .md
@@ -143,21 +143,21 @@ export function DocsClient({ documents }: { documents: DocListItem[] }) {
             e.target.value = "";
           }}
         />
-        <span className="ml-auto text-xs text-white/34">{docs.length} 篇</span>
+        <span className="ml-auto text-xs text-muted-foreground">共 {docs.length} 篇笔记</span>
       </div>
 
       {/* 文档网格 */}
       {docs.length === 0 ? (
-        <div className="mt-6 flex min-h-64 flex-col items-center justify-center border border-dashed border-white/16 bg-black/10 px-5 text-center">
+        <div className="mt-6 flex min-h-64 flex-col items-center justify-center rounded-lg border border-dashed border-border bg-card/65 px-5 text-center">
           <FileText className="size-8 text-primary" weight="duotone" />
-          <h2 className="mt-4 text-base font-medium text-white">还没有文档</h2>
-          <p className="mt-1 max-w-sm text-sm leading-6 text-white/42">
-            新建一篇，或导入本地的 Markdown 文件，然后用 AI 帮你阅读和修改。
+          <h2 className="mt-4 text-base font-medium text-foreground">开始整理第一份学习资料</h2>
+          <p className="mt-1 max-w-sm text-sm leading-6 text-muted-foreground">
+            写下课堂笔记，或导入本地 Markdown 文件，逐步建立自己的知识架构。
           </p>
         </div>
       ) : (
-        <section className="overflow-hidden rounded-lg border border-white/9 bg-[var(--surface-panel-bg)] backdrop-blur-xl" aria-label="文档列表">
-          <div className="hidden grid-cols-[minmax(0,1fr)_10rem_9rem] border-b border-white/8 px-4 py-2.5 text-[10px] uppercase text-white/28 md:grid">
+        <section className="overflow-hidden rounded-lg border border-border bg-card/80 shadow-sm backdrop-blur-xl" aria-label="学习资料列表">
+          <div className="hidden grid-cols-[minmax(0,1fr)_10rem_9rem] border-b border-border px-4 py-2.5 text-[10px] font-medium uppercase tracking-wider text-muted-foreground md:grid">
             <span>文档</span>
             <span>最后更新</span>
             <span className="text-right">操作</span>
@@ -166,18 +166,18 @@ export function DocsClient({ documents }: { documents: DocListItem[] }) {
             <article
               key={doc.id}
               onClick={() => router.push(`/docs/${doc.id}`)}
-              className="group grid min-h-20 cursor-pointer grid-cols-[minmax(0,1fr)_auto] items-center gap-3 border-b border-white/7 px-4 py-3.5 transition-colors last:border-b-0 hover:bg-white/[0.035] md:grid-cols-[minmax(0,1fr)_10rem_9rem]"
+              className="group grid min-h-20 cursor-pointer grid-cols-[minmax(0,1fr)_auto] items-center gap-3 border-b border-border px-4 py-3.5 transition-colors last:border-b-0 hover:bg-muted/70 md:grid-cols-[minmax(0,1fr)_10rem_9rem]"
             >
               <div className="flex min-w-0 items-center gap-3">
-                <span className="flex size-9 shrink-0 items-center justify-center rounded-md border border-primary/14 bg-primary/7 text-primary transition group-hover:border-primary/28">
+                <span className="flex size-9 shrink-0 items-center justify-center rounded-md border border-primary/20 bg-primary/10 text-primary transition group-hover:border-primary/40">
                   <FilePlus className="size-4" weight="fill" />
                 </span>
                 <div className="min-w-0">
-                  <p className="truncate text-sm font-semibold text-white">{doc.title}</p>
-                  <p className="mt-1 text-[11px] text-white/30 md:hidden">{formatTime(doc.updatedAt)}</p>
+                  <p className="truncate text-sm font-semibold text-foreground">{doc.title}</p>
+                  <p className="mt-1 text-[11px] text-muted-foreground md:hidden">{formatTime(doc.updatedAt)}</p>
                 </div>
               </div>
-              <p className="hidden text-xs text-white/36 md:block">{formatTime(doc.updatedAt)}</p>
+              <p className="hidden text-xs text-muted-foreground md:block">{formatTime(doc.updatedAt)}</p>
               <div className="flex items-center justify-end gap-0.5">
                   <button
                     type="button"
@@ -186,11 +186,11 @@ export function DocsClient({ documents }: { documents: DocListItem[] }) {
                       e.stopPropagation();
                       setDeleteTarget(doc);
                     }}
-                    className="flex size-8 items-center justify-center rounded-md text-white/28 transition hover:bg-white/8 hover:text-red-300"
+                    className="flex size-9 items-center justify-center rounded-md text-muted-foreground transition hover:bg-destructive/10 hover:text-destructive"
                   >
                     <Trash className="size-4" />
                   </button>
-                <ArrowUpRight className="ml-1 size-4 text-white/20 transition group-hover:text-primary" />
+                <ArrowUpRight className="ml-1 size-4 text-muted-foreground/55 transition group-hover:text-primary" />
               </div>
             </article>
           ))}
@@ -200,16 +200,16 @@ export function DocsClient({ documents }: { documents: DocListItem[] }) {
       {/* 拖拽导入遮罩 */}
       {dragging && (
         <div className="pointer-events-none fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm">
-          <div className="rounded-xl border-2 border-dashed border-primary/60 bg-[#0a1a15]/90 px-10 py-8 text-center">
+          <div className="rounded-xl border-2 border-dashed border-primary/60 bg-card px-10 py-8 text-center shadow-xl">
             <UploadSimple className="mx-auto mb-3 size-8 text-primary" />
-            <p className="text-sm font-medium text-white">松开以导入文档</p>
-            <p className="mt-1 text-xs text-white/45">支持 .md .markdown .txt</p>
+            <p className="text-sm font-medium text-foreground">松开以导入资料</p>
+            <p className="mt-1 text-xs text-muted-foreground">支持 .md .markdown .txt</p>
           </div>
         </div>
       )}
 
       <Dialog open={Boolean(deleteTarget)} onOpenChange={(open) => !open && setDeleteTarget(null)}>
-        <DialogContent className="border border-white/12 bg-background/96 text-white backdrop-blur-2xl">
+        <DialogContent className="border border-border bg-popover text-popover-foreground shadow-xl backdrop-blur-2xl">
           <DialogHeader>
             <DialogTitle>删除这篇文档？</DialogTitle>
             <DialogDescription>“{deleteTarget?.title}”删除后无法恢复。</DialogDescription>

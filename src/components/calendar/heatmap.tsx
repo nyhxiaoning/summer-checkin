@@ -10,7 +10,7 @@ import {
 
 function checkedColor(checked: boolean, level?: 1 | 2 | 3): { cls: string; style?: React.CSSProperties } {
   // 未打卡：统一灰底（没有数据的「洞」也用这个，避免点阵破洞）
-  if (!checked) return { cls: "bg-white/5" };
+  if (!checked) return { cls: "bg-muted" };
 
   // 已打卡：用 CSS 变量直接读 theme-primary，雪景切冰蓝/雨林切墨绿自动生效
   // level 支持 1/2/3/full 4 档浓度（图例用，日常数据按 checked=true 默认 full）
@@ -111,7 +111,7 @@ export function Heatmap({ data, year, compact = false }: HeatmapProps) {
                     return (
                       <div
                         key={`${wi}-${di}`}
-                        className={`rounded-sm bg-white/5`}
+                        className="rounded-sm bg-muted"
                         style={{ width: cellSize, height: cellSize }}
                       />
                     );
@@ -143,7 +143,7 @@ export function Heatmap({ data, year, compact = false }: HeatmapProps) {
       {!compact && (
         <div className="mt-2 flex items-center justify-end gap-1.5 text-[10px] text-muted-foreground">
           <span>少</span>
-          <div className="h-3 w-3 rounded-sm bg-white/5" />
+          <div className="h-3 w-3 rounded-sm bg-muted" />
           <div
             className="h-3 w-3 rounded-sm"
             style={checkedColor(true, 1).style}

@@ -45,10 +45,10 @@ export function PlanDocument({ plan, tasks, tasksStats, initialDocument }: Props
   const tasksByWeek = groupBy(tasks, (t) => t.weekNumber ?? 0);
 
   return (
-    <div className="flex gap-6">
+    <div className="flex flex-col gap-5 lg:flex-row lg:gap-6">
       {/* ── 侧边栏：状态 / 进度 / 任务 ── */}
-      <aside className="w-72 shrink-0 space-y-4">
-        <div className="rounded-xl border border-white/[0.08] bg-white/[0.03] p-4">
+      <aside className="space-y-4 lg:w-72 lg:shrink-0">
+        <div className="rounded-xl border border-border bg-card p-4 text-card-foreground shadow-sm">
           <div className="flex items-center gap-1.5 text-[11px] font-medium text-primary">
             <span className="size-1.5 rounded-full bg-primary" />
             {plan.status === "active" ? "进行中" : plan.status === "completed" ? "已完成" : "已暂停"}
@@ -63,13 +63,13 @@ export function PlanDocument({ plan, tasks, tasksStats, initialDocument }: Props
               <span className="text-muted-foreground">任务进度</span>
               <span className="tabular-nums text-foreground">{tasksStats.done}/{tasksStats.total} · {plan.progress}%</span>
             </div>
-            <div className="h-1.5 overflow-hidden rounded-full bg-white/8">
+            <div className="h-1.5 overflow-hidden rounded-full bg-muted">
               <div className="h-full rounded-full bg-primary" style={{ width: `${plan.progress}%` }} />
             </div>
           </div>
         </div>
 
-        <div className="rounded-xl border border-white/[0.08] bg-white/[0.03] p-4">
+        <div className="rounded-xl border border-border bg-card p-4 text-card-foreground shadow-sm">
           <p className="mb-2 text-[11px] font-medium text-muted-foreground">任务清单</p>
           {tasks.length === 0 ? (
             <p className="text-[11px] text-muted-foreground/60">还没有任务</p>
@@ -109,16 +109,16 @@ export function PlanDocument({ plan, tasks, tasksStats, initialDocument }: Props
       {/* ── 主文档：居中 markdown，预览/编辑切换 ── */}
       <section className="min-w-0 flex-1">
         <div className="mb-3 flex items-center justify-between">
-          <div className="flex items-center gap-0.5 rounded-lg bg-white/[0.04] p-0.5">
+          <div className="flex items-center gap-0.5 rounded-lg bg-muted p-0.5">
             <button
               onClick={() => setEditing(false)}
-              className={`flex items-center gap-1 rounded-md px-2.5 py-1 text-[11px] font-medium transition-colors ${!editing ? "bg-white/[0.1] text-foreground" : "text-muted-foreground hover:text-foreground"}`}
+              className={`flex items-center gap-1 rounded-md px-2.5 py-1 text-[11px] font-medium transition-colors ${!editing ? "bg-card text-foreground shadow-sm" : "text-muted-foreground hover:text-foreground"}`}
             >
               <Eye className="size-3.5" />预览
             </button>
             <button
               onClick={() => setEditing(true)}
-              className={`flex items-center gap-1 rounded-md px-2.5 py-1 text-[11px] font-medium transition-colors ${editing ? "bg-white/[0.1] text-foreground" : "text-muted-foreground hover:text-foreground"}`}
+              className={`flex items-center gap-1 rounded-md px-2.5 py-1 text-[11px] font-medium transition-colors ${editing ? "bg-card text-foreground shadow-sm" : "text-muted-foreground hover:text-foreground"}`}
             >
               <PencilSimple className="size-3.5" />编辑
             </button>
@@ -143,7 +143,7 @@ export function PlanDocument({ plan, tasks, tasksStats, initialDocument }: Props
           </div>
         </div>
 
-        <div className="mx-auto max-w-3xl rounded-xl border border-white/[0.08] bg-background/70 p-8">
+        <div className="mx-auto max-w-3xl rounded-xl border border-border bg-card p-5 text-card-foreground shadow-sm sm:p-8">
           {editing ? (
             <textarea
               value={content}

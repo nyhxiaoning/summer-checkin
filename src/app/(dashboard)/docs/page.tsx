@@ -19,10 +19,10 @@ export default async function DocsPage() {
     <div className="product-page product-page--redesigned">
       <header className="product-header">
         <div>
-          <p className="product-eyebrow">Doc studio</p>
-          <h1 className="product-title">文档</h1>
+          <p className="product-eyebrow">学习资料 · 个人笔记</p>
+          <h1 className="product-title">学习资料</h1>
           <p className="product-subtitle">
-            写作、阅读与 AI 改写集中在一个安静的工作空间。
+            收好课程笔记、阅读摘录与灵感，让每次自习都有据可循。
           </p>
         </div>
       </header>

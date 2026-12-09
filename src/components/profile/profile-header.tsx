@@ -62,15 +62,15 @@ export function ProfileHeader({ user }: Props) {
             </div>
 
             <div className="min-w-0 flex-1">
-              <p className="product-eyebrow">Personal space</p>
-              <h1 className="mt-1 text-2xl font-semibold text-white">{user.name}</h1>
-              <p className="mt-0.5 truncate text-sm text-white/42">{user.email}</p>
+              <p className="product-eyebrow">我的学习空间</p>
+              <h1 className="mt-1 text-2xl font-semibold text-foreground">{user.name}</h1>
+              <p className="mt-0.5 truncate text-sm text-muted-foreground">{user.email}</p>
               {user.bio ? (
-                <p className="mt-3 max-w-[60ch] text-sm leading-6 text-white/72">{user.bio}</p>
+                <p className="mt-3 max-w-[60ch] text-sm leading-6 text-foreground/75">{user.bio}</p>
               ) : (
-                <p className="mt-3 text-sm text-white/30">这个人懒懒的，什么都没有写</p>
+                <p className="mt-3 text-sm text-muted-foreground">写下一句话，记录此刻的学习方向。</p>
               )}
-              <p className="mt-3 flex items-center gap-1.5 text-xs text-white/30">
+              <p className="mt-3 flex items-center gap-1.5 text-xs text-muted-foreground">
                 <CalendarBlank className="size-3.5" />
                 于 {format(user.createdAt, "yyyy 年 M 月")} 加入
               </p>

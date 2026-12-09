@@ -19,7 +19,7 @@ export default async function DashboardLayout({
     <div className="scenic-shell relative flex min-h-[100dvh] flex-col">
       <OnboardingProvider userId={user.id}>
         <TopNav user={user} />
-        <main className="relative flex flex-1 flex-col px-0 py-0">
+        <main className="relative flex min-w-0 flex-1 flex-col px-0 py-0">
           {children}
         </main>
         <DailyAgentCheck />

@@ -12,7 +12,7 @@ export default async function NewPlanPage() {
     <div className="product-page product-page--redesigned product-page--narrow">
       <Link
         href="/plans"
-        className="mb-5 inline-flex items-center gap-1 text-xs text-white/44 transition-colors hover:text-white"
+        className="mb-5 inline-flex items-center gap-1 text-xs text-muted-foreground transition-colors hover:text-foreground"
       >
         <IconArrowLeft className="h-4 w-4" />
         返回计划列表

@@ -19,42 +19,42 @@
 }
 
 /* ───────────────────────────────────────────────────────────────
-   Shadcn 主题色映射（通过 var() 引用下面场景语义变量，保持默认值兼容雨林）
+   Shadcn 主题色映射（默认采用自习图书馆纸面主题；沉浸场景仍由 data-scene 覆盖）
    ─────────────────────────────────────────────────────────────── */
 :root {
-  --background: var(--theme-background, #0c1f19);
-  --foreground: var(--theme-foreground, #f2f8f4);
-  --card: var(--theme-card, rgba(255, 255, 255, 0.12));
-  --card-foreground: var(--theme-card-foreground, #f2f8f4);
-  --popover: var(--theme-popover, rgba(255, 255, 255, 0.16));
-  --popover-foreground: var(--theme-popover-foreground, #f2f8f4);
-  --primary: var(--theme-primary, #d7ef83);
-  --primary-foreground: var(--theme-primary-foreground, #051612);
-  --secondary: var(--theme-secondary, rgba(255, 255, 255, 0.1));
-  --secondary-foreground: var(--theme-secondary-foreground, #dceddf);
-  --muted: var(--theme-muted, rgba(255, 255, 255, 0.08));
-  --muted-foreground: var(--theme-muted-foreground, #a0bdb2);
-  --accent: var(--theme-accent, rgba(180, 210, 190, 0.18));
-  --accent-foreground: var(--theme-accent-foreground, #d0ede0);
+  --background: var(--theme-background, #f6f4ec);
+  --foreground: var(--theme-foreground, #20372d);
+  --card: var(--theme-card, #fffefa);
+  --card-foreground: var(--theme-card-foreground, #20372d);
+  --popover: var(--theme-popover, #fffefa);
+  --popover-foreground: var(--theme-popover-foreground, #20372d);
+  --primary: var(--theme-primary, #315b45);
+  --primary-foreground: var(--theme-primary-foreground, #fffefa);
+  --secondary: var(--theme-secondary, #e7eee5);
+  --secondary-foreground: var(--theme-secondary-foreground, #31513f);
+  --muted: var(--theme-muted, #eeeee6);
+  --muted-foreground: var(--theme-muted-foreground, #59695e);
+  --accent: var(--theme-accent, #e5ede2);
+  --accent-foreground: var(--theme-accent-foreground, #294735);
   --destructive: #e85555;
   --destructive-foreground: #ffffff;
-  --border: var(--theme-border, rgba(255, 255, 255, 0.14));
-  --input: var(--theme-input, rgba(255, 255, 255, 0.12));
-  --ring: var(--theme-ring, #d7ef83);
-  --chart-1: var(--theme-chart-1, #d7ef83);
-  --chart-2: var(--theme-chart-2, #c8b45a);
-  --chart-3: var(--theme-chart-3, #d7ef83);
-  --chart-4: var(--theme-chart-4, #e0886a);
-  --chart-5: var(--theme-chart-5, #88b85a);
-  --sidebar-background: var(--theme-sidebar-background, rgba(12, 31, 25, 0.9));
-  --sidebar-foreground: var(--theme-sidebar-foreground, #f2f8f4);
-  --sidebar-primary: var(--theme-sidebar-primary, #d7ef83);
-  --sidebar-primary-foreground: var(--theme-sidebar-primary-foreground, #051612);
-  --sidebar-accent: var(--theme-sidebar-accent, rgba(180, 210, 190, 0.16));
-  --sidebar-accent-foreground: var(--theme-sidebar-accent-foreground, #d0ede0);
-  --sidebar-border: var(--theme-sidebar-border, rgba(255, 255, 255, 0.12));
-  --sidebar-ring: var(--theme-sidebar-ring, #d7ef83);
-  --sidebar: var(--theme-sidebar, rgba(12, 31, 25, 0.9));
+  --border: var(--theme-border, #dedfd4);
+  --input: var(--theme-input, #d8ded5);
+  --ring: var(--theme-ring, #52775d);
+  --chart-1: var(--theme-chart-1, #315b45);
+  --chart-2: var(--theme-chart-2, #8ba47b);
+  --chart-3: var(--theme-chart-3, #c39855);
+  --chart-4: var(--theme-chart-4, #718c9b);
+  --chart-5: var(--theme-chart-5, #b67d67);
+  --sidebar-background: var(--theme-sidebar-background, #f1f0e8);
+  --sidebar-foreground: var(--theme-sidebar-foreground, #20372d);
+  --sidebar-primary: var(--theme-sidebar-primary, #315b45);
+  --sidebar-primary-foreground: var(--theme-sidebar-primary-foreground, #fffefa);
+  --sidebar-accent: var(--theme-sidebar-accent, #e5ede2);
+  --sidebar-accent-foreground: var(--theme-sidebar-accent-foreground, #294735);
+  --sidebar-border: var(--theme-sidebar-border, #dedfd4);
+  --sidebar-ring: var(--theme-sidebar-ring, #52775d);
+  --sidebar: var(--theme-sidebar, #f1f0e8);
 }
 
 /* ───────────────────────────────────────────────────────────────
@@ -64,82 +64,82 @@
 
 /* —— 雨林（墨绿暖绿，默认） —— */
 [data-scene="rain"] {
-  /* Shadcn 色 */
-  --theme-background: #0c1f19;
-  --theme-foreground: #f2f8f4;
-  --theme-card: rgba(255, 255, 255, 0.12);
-  --theme-card-foreground: #f2f8f4;
-  --theme-popover: rgba(255, 255, 255, 0.16);
-  --theme-popover-foreground: #f2f8f4;
-  --theme-primary: #d7ef83;
-  --theme-primary-foreground: #051612;
-  --theme-secondary: rgba(255, 255, 255, 0.1);
-  --theme-secondary-foreground: #dceddf;
-  --theme-muted: rgba(255, 255, 255, 0.08);
-  --theme-muted-foreground: #a0bdb2;
-  --theme-accent: rgba(180, 210, 190, 0.18);
-  --theme-accent-foreground: #d0ede0;
-  --theme-border: rgba(255, 255, 255, 0.14);
-  --theme-input: rgba(255, 255, 255, 0.12);
-  --theme-ring: #d7ef83;
-  --theme-chart-1: #d7ef83;
-  --theme-chart-2: #c8b45a;
-  --theme-chart-3: #d7ef83;
-  --theme-chart-4: #e0886a;
-  --theme-chart-5: #88b85a;
-  --theme-sidebar-background: rgba(12, 31, 25, 0.9);
-  --theme-sidebar-foreground: #f2f8f4;
-  --theme-sidebar-primary: #d7ef83;
-  --theme-sidebar-primary-foreground: #051612;
-  --theme-sidebar-accent: rgba(180, 210, 190, 0.16);
-  --theme-sidebar-accent-foreground: #d0ede0;
-  --theme-sidebar-border: rgba(255, 255, 255, 0.12);
-  --theme-sidebar-ring: #d7ef83;
-  --theme-sidebar: rgba(12, 31, 25, 0.9);
+  /* 自习图书馆：暖纸白、墨绿正文、森林绿行动色 */
+  --theme-background: #f6f4ec;
+  --theme-foreground: #20372d;
+  --theme-card: #fffefa;
+  --theme-card-foreground: #20372d;
+  --theme-popover: #fffefa;
+  --theme-popover-foreground: #20372d;
+  --theme-primary: #315b45;
+  --theme-primary-foreground: #fffefa;
+  --theme-secondary: #e7eee5;
+  --theme-secondary-foreground: #31513f;
+  --theme-muted: #eeeee6;
+  --theme-muted-foreground: #59695e;
+  --theme-accent: #e5ede2;
+  --theme-accent-foreground: #294735;
+  --theme-border: #dedfd4;
+  --theme-input: #d8ded5;
+  --theme-ring: #52775d;
+  --theme-chart-1: #315b45;
+  --theme-chart-2: #8ba47b;
+  --theme-chart-3: #c39855;
+  --theme-chart-4: #718c9b;
+  --theme-chart-5: #b67d67;
+  --theme-sidebar-background: #f1f0e8;
+  --theme-sidebar-foreground: #20372d;
+  --theme-sidebar-primary: #315b45;
+  --theme-sidebar-primary-foreground: #fffefa;
+  --theme-sidebar-accent: #e5ede2;
+  --theme-sidebar-accent-foreground: #294735;
+  --theme-sidebar-border: #dedfd4;
+  --theme-sidebar-ring: #52775d;
+  --theme-sidebar: #f1f0e8;
 
   /* 玻璃 / 面板 背景层 */
-  --surface-card-bg: rgba(12, 31, 25, 0.55);
-  --surface-card-border: rgba(255, 255, 255, 0.1);
-  --surface-card-shadow: 0 8px 32px rgba(0, 0, 0, 0.25);
-  --surface-input-bg: rgba(255, 255, 255, 0.06);
-  --surface-input-border: rgba(255, 255, 255, 0.1);
-  --surface-glass-bg: rgba(12, 31, 25, 0.5);
-  --surface-glass-border: rgba(255, 255, 255, 0.1);
-  --surface-glass-shadow: 0 12px 40px rgba(0, 0, 0, 0.3);
-  --surface-glass-strong-bg: rgba(8, 20, 16, 0.7);
-  --surface-glass-strong-border: rgba(255, 255, 255, 0.12);
-  --surface-glass-strong-shadow: 0 16px 48px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.04);
-  --surface-page-bg: rgba(12, 31, 25, 0.45);
-  --surface-page-border: rgba(255, 255, 255, 0.08);
-  --surface-page-shadow: 0 16px 48px rgba(0, 0, 0, 0.3);
-  --surface-darkglass-bg: rgba(8, 20, 16, 0.65);
-  --surface-darkglass-border: rgba(255, 255, 255, 0.1);
-  --surface-darkglass-shadow: 0 12px 40px rgba(0, 0, 0, 0.35);
-  --surface-product: rgba(7, 23, 17, 0.72);
-  --surface-product-border: rgba(255, 255, 255, 0.1);
-  --surface-product-shadow: 0 18px 48px rgba(0, 0, 0, 0.16);
-  --surface-metric-bg: rgba(3, 15, 11, 0.44);
-  --surface-panel-bg: rgba(6, 23, 17, 0.54);
-  --surface-panel-border: rgba(255, 255, 255, 0.09);
-  --surface-panel-shadow: 0 18px 46px rgba(0, 0, 0, 0.12);
-  --surface-row-hover-bg: rgba(13, 42, 32, 0.72);
-  --surface-row-hover-border: rgba(215, 239, 131, 0.2);
+  --surface-card-bg: #fffefa;
+  --surface-card-border: #e4e3d9;
+  --surface-card-shadow: 0 8px 24px rgba(43, 59, 46, 0.07);
+  --surface-input-bg: #fffefa;
+  --surface-input-border: #d8ded5;
+  --surface-glass-bg: rgba(255, 254, 250, 0.94);
+  --surface-glass-border: #e4e3d9;
+  --surface-glass-shadow: 0 12px 32px rgba(43, 59, 46, 0.09);
+  --surface-glass-strong-bg: #fffefa;
+  --surface-glass-strong-border: #dedfd4;
+  --surface-glass-strong-shadow: 0 16px 40px rgba(43, 59, 46, 0.12);
+  --surface-page-bg: #f6f4ec;
+  --surface-page-border: #e4e3d9;
+  --surface-page-shadow: 0 16px 40px rgba(43, 59, 46, 0.08);
+  --surface-darkglass-bg: #e9ece4;
+  --surface-darkglass-border: #d9ded4;
+  --surface-darkglass-shadow: 0 12px 32px rgba(43, 59, 46, 0.1);
+  --surface-product: #fffefa;
+  --surface-product-border: #e4e3d9;
+  --surface-product-shadow: 0 18px 42px rgba(43, 59, 46, 0.08);
+  --surface-metric-bg: #edf1e9;
+  --surface-panel-bg: #fffefa;
+  --surface-panel-border: #e4e3d9;
+  --surface-panel-shadow: 0 18px 40px rgba(43, 59, 46, 0.08);
+  --surface-row-hover-bg: #edf2e9;
+  --surface-row-hover-border: #cbd8c8;
 
   /* 雨林特色玻璃 */
-  --surface-rainforest-bg: rgba(5, 19, 14, 0.36);
-  --surface-rainforest-border: rgba(255, 255, 255, 0.16);
-  --surface-rainforest-shadow: 0 18px 46px rgba(0, 0, 0, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.05);
-  --surface-nav-bg: rgba(7, 23, 17, 0.66);
-  --surface-nav-hover-bg: rgba(7, 23, 17, 0.82);
-  --surface-nav-hover-border: rgba(215, 239, 131, 0.22);
+  --surface-rainforest-bg: rgba(255, 254, 250, 0.92);
+  --surface-rainforest-border: #dedfd4;
+  --surface-rainforest-shadow: 0 18px 40px rgba(43, 59, 46, 0.1);
+  --surface-nav-bg: rgba(246, 244, 236, 0.94);
+  --surface-nav-hover-bg: #fffefa;
+  --surface-nav-hover-border: #cbd8c8;
 
   /* 文字强调色 / 眉标 */
-  --text-eyebrow: #d7ef83;
-  --text-title: #f5faf6;
-  --text-subtitle: rgba(232, 246, 237, 0.5);
-  --text-heading: rgba(245, 250, 246, 0.86);
-  --text-heading-muted: rgba(232, 246, 237, 0.36);
-  --text-field-label: rgba(232, 246, 237, 0.58);
+  --text-eyebrow: #52775d;
+  --text-title: #20372d;
+  --text-subtitle: #59695e;
+  --text-heading: #294735;
+  --text-heading-muted: #59695e;
+  --text-field-label: #465b4d;
 
   /* 智能体 / 沉浸模式 */
   --immersive-primary: #d7ef83;
@@ -157,6 +157,40 @@
   --rf-panel-center-bg: rgba(11, 30, 23, 0.28);
   --rf-panel-right-bg: rgba(5, 16, 12, 0.42);
   --rf-mobile-nav-bg: rgba(5, 16, 12, 0.98);
+}
+
+/* 雨景学习页维持纸面主题；专注页的计时与待办表面单独回到暗色森林氛围。 */
+[data-scene="rain"] .rainforest-page:has(.rainforest-focus-grid),
+[data-scene="rain"]:has(body.rainforest-immersive) {
+  --surface-card-bg: rgba(20, 29, 25, 0.58);
+  --surface-card-border: rgba(255, 255, 255, 0.1);
+  --surface-card-shadow: 0 8px 32px rgba(0, 0, 0, 0.32);
+  --surface-input-bg: rgba(0, 0, 0, 0.16);
+  --surface-input-border: rgba(255, 255, 255, 0.14);
+  --surface-glass-bg: rgba(20, 29, 25, 0.48);
+  --surface-glass-border: rgba(255, 255, 255, 0.1);
+  --surface-glass-shadow: 0 12px 40px rgba(0, 0, 0, 0.32);
+  --surface-glass-strong-bg: rgba(15, 23, 19, 0.76);
+  --surface-glass-strong-border: rgba(255, 255, 255, 0.12);
+  --surface-glass-strong-shadow: 0 16px 48px rgba(0, 0, 0, 0.38);
+  --surface-page-bg: rgba(20, 29, 25, 0.42);
+  --surface-page-border: rgba(255, 255, 255, 0.08);
+  --surface-page-shadow: 0 16px 48px rgba(0, 0, 0, 0.32);
+  --surface-darkglass-bg: rgba(15, 23, 19, 0.72);
+  --surface-darkglass-border: rgba(255, 255, 255, 0.1);
+  --surface-darkglass-shadow: 0 12px 40px rgba(0, 0, 0, 0.38);
+  --surface-product: rgba(18, 27, 22, 0.74);
+  --surface-product-border: rgba(255, 255, 255, 0.1);
+  --surface-product-shadow: 0 18px 48px rgba(0, 0, 0, 0.3);
+  --surface-metric-bg: rgba(0, 0, 0, 0.24);
+  --surface-panel-bg: rgba(18, 27, 22, 0.62);
+  --surface-panel-border: rgba(255, 255, 255, 0.1);
+  --surface-panel-shadow: 0 18px 46px rgba(0, 0, 0, 0.3);
+  --surface-row-hover-bg: rgba(255, 255, 255, 0.07);
+  --surface-row-hover-border: rgba(255, 255, 255, 0.18);
+  --surface-rainforest-bg: rgba(20, 29, 25, 0.52);
+  --surface-rainforest-border: rgba(255, 255, 255, 0.12);
+  --surface-rainforest-shadow: 0 18px 46px rgba(0, 0, 0, 0.34);
 }
 
 [data-scene="rain"].dark {
@@ -517,6 +551,17 @@
 .thin-scrollbar::-webkit-scrollbar {
   width: 5px;
   height: 5px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
 .thin-scrollbar::-webkit-scrollbar-track {
   background: transparent;

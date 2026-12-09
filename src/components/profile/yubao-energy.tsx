@@ -68,7 +68,7 @@ export function YubaoEnergy() {
         </span>
       </div>
 
-      <div className="relative mt-2 h-2.5 rounded-full bg-white/8">
+      <div className="relative mt-2 h-2.5 rounded-full bg-muted">
         {pct > 0 && (
           <div
             className="energy-fill h-full rounded-full transition-[width] duration-700"
@@ -89,7 +89,7 @@ export function YubaoEnergy() {
         />
       </div>
 
-      <p className="mt-1.5 text-[11px] leading-relaxed text-white/38">
+      <p className="mt-1.5 text-[11px] leading-relaxed text-muted-foreground">
         {status.text}
       </p>
 

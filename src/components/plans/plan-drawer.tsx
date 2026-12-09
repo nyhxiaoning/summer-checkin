@@ -256,10 +256,9 @@ export function PlanDrawer({ plan, onClose, onRefresh, onPlanNameChange }: Props
                 transition={{ type: "spring", damping: 32, stiffness: 340, mass: 0.9 }}
                 className="fixed inset-y-0 right-0 z-50 flex h-full w-full flex-col
                            rounded-l-2xl
-                           border-l border-white/10
-                           bg-[var(--surface-nav-bg)]/95 text-foreground
-                           shadow-[0_-8px_40px_-12px_rgba(0,0,0,0.55),_-18px_0_50px_-18px_rgba(0,0,0,0.55)]
-                           backdrop-blur-2xl
+                           border-l border-border
+                           bg-card text-card-foreground
+                           shadow-xl
                            sm:w-[48%] md:w-[44%] lg:w-[36%] xl:w-[32%]"
               >
                 {/* 左侧抽屉抓手：提示这是从右屏滑入的面板 */}
@@ -267,16 +266,16 @@ export function PlanDrawer({ plan, onClose, onRefresh, onPlanNameChange }: Props
                   aria-hidden
                   className="pointer-events-none absolute left-[6px] top-1/2 z-10 flex h-16 -translate-y-1/2 flex-col items-center justify-center gap-1.5 opacity-70"
                 >
-                  <span className="h-8 w-[3px] rounded-full bg-white/[0.15] shadow-[0_0_4px_rgba(255,255,255,0.08)]" />
+                  <span className="h-8 w-[3px] rounded-full bg-border shadow-sm" />
                 </div>
 
                 {/* 头部：标题可手动编辑 */}
-                <div className="flex shrink-0 items-start gap-3 border-b border-white/8 px-5 pt-4 pb-3">
+                <div className="flex shrink-0 items-start gap-3 border-b border-border px-5 pb-3 pt-4">
                   <div className="min-w-0 flex-1">
                     {editing ? (
                       <input autoFocus value={editName} onChange={(e) => setEditName(e.target.value)}
                         onKeyDown={(e) => { if (e.key === "Enter") void savePlan(); if (e.key === "Escape") { setEditing(false); setEditName(plan.name); } }}
-                        className="w-full bg-transparent text-lg font-semibold outline-none border-b-2 border-primary pb-0.5" />
+                        className="w-full border-b-2 border-primary bg-transparent pb-0.5 text-lg font-semibold text-foreground outline-none" />
                     ) : (
                       <h2 className="text-lg font-semibold truncate">{plan.name}</h2>
                     )}
@@ -285,33 +284,33 @@ export function PlanDrawer({ plan, onClose, onRefresh, onPlanNameChange }: Props
                     {editing ? (
                       <>
                         <button onClick={() => void savePlan()} disabled={saving || !editName.trim()}
-                          className="rounded-lg p-1.5 text-primary hover:bg-white/10 transition disabled:opacity-30">
+                          className="rounded-lg p-1.5 text-primary transition hover:bg-accent disabled:opacity-30">
                           <Check className="h-5 w-5" weight="bold" />
                         </button>
                         <button onClick={() => { setEditing(false); setEditName(plan.name); }}
-                          className="rounded-lg p-1.5 text-muted-foreground hover:bg-white/10 hover:text-foreground transition">
+                          className="rounded-lg p-1.5 text-muted-foreground transition hover:bg-accent hover:text-foreground">
                           <X className="h-5 w-5" weight="bold" />
                         </button>
                       </>
                     ) : (
                       <button onClick={() => setEditing(true)}
-                        className="rounded-lg p-1.5 text-muted-foreground hover:bg-white/10 hover:text-foreground transition">
+                        className="rounded-lg p-1.5 text-muted-foreground transition hover:bg-accent hover:text-foreground">
                         <PencilSimple className="h-5 w-5" weight="bold" />
                       </button>
                     )}
-                    <button onClick={onClose} className="rounded-lg p-1.5 text-muted-foreground hover:bg-white/10 hover:text-foreground transition">
+                    <button onClick={onClose} className="rounded-lg p-1.5 text-muted-foreground transition hover:bg-accent hover:text-foreground">
                       <X className="h-5 w-5" weight="bold" />
                     </button>
                   </div>
                 </div>
 
                 {/* 进度 */}
-                <div className="shrink-0 border-b border-white/8 px-5 py-4">
+                <div className="shrink-0 border-b border-border px-5 py-4">
                   <div className="flex items-center justify-between mb-2">
                     <span className="text-xs text-muted-foreground">任务进度</span>
                     <span className="text-xs tabular-nums">{completed}/{total} 项 · {progress}%</span>
                   </div>
-                  <div className="h-1.5 overflow-hidden rounded-full bg-white/8">
+                  <div className="h-1.5 overflow-hidden rounded-full bg-muted">
                     <div className="h-full rounded-full bg-primary transition-all duration-500" style={{ width: `${progress}%` }} />
                   </div>
                 </div>
@@ -320,20 +319,20 @@ export function PlanDrawer({ plan, onClose, onRefresh, onPlanNameChange }: Props
                 <div className="flex-1 overflow-y-auto px-5 py-4">
                   {/* 文档改动后任务过期提示（拆分中隐藏，避免与刷新提示重叠） */}
                   {stale && !splitting && (
-                    <div className="mb-3 rounded-lg border border-amber-400/25 bg-amber-400/[0.07] px-3 py-2.5">
-                      <p className="text-xs leading-snug text-amber-200/90">计划已修改，任务可能不是最新的，点下方「刷新任务」更新</p>
+                    <div className="mb-3 rounded-lg border border-amber-500/30 bg-amber-50 px-3 py-2.5 dark:bg-amber-950/30">
+                      <p className="text-xs leading-snug text-amber-800 dark:text-amber-200">计划已修改，任务可能不是最新的，点下方「刷新任务」更新</p>
                     </div>
                   )}
 
                   {/* 任务刷新中：后台任务真正在修改任务（splitting）或手动刷新（refreshing）时显示。
                       注意 splitting 只在 AI 判断确认要改、实际开始重新拆分时才置上，所以大意没变的改动不会显示进度条。 */}
                   {(splitting || refreshing) && (
-                    <div className="mb-3 rounded-lg border border-primary/20 bg-primary/[0.06] px-3 py-2.5">
+                    <div className="mb-3 rounded-lg border border-primary/20 bg-primary/5 px-3 py-2.5">
                       <div className="flex items-center gap-2">
                         <span className="size-1.5 shrink-0 rounded-full bg-primary animate-pulse" />
                         <p className="text-xs text-primary">任务刷新中，请稍候…</p>
                       </div>
-                      <div className="mt-2 h-1 overflow-hidden rounded-full bg-white/10">
+                      <div className="mt-2 h-1 overflow-hidden rounded-full bg-muted">
                         <div className="h-full w-1/3 rounded-full bg-primary animate-indeterminate" />
                       </div>
                     </div>
@@ -346,7 +345,7 @@ export function PlanDrawer({ plan, onClose, onRefresh, onPlanNameChange }: Props
                         「AI 判断大意没变就不拆」的闸门——判断是模型猜的，不该拦用户的手动操作。
                         （自动触发的那条仍走智能判断，见 runSplit 的注释。） */}
                     <button onClick={() => void runSplit(false, true)} disabled={splitting || refreshing || loading}
-                      className="flex items-center gap-1 rounded-md px-2 py-1 text-[11px] text-muted-foreground transition hover:bg-white/[0.06] hover:text-foreground disabled:opacity-50">
+                      className="flex items-center gap-1 rounded-md px-2 py-1 text-[11px] text-muted-foreground transition hover:bg-accent hover:text-foreground disabled:opacity-50">
                       <ListChecks className="size-3.5" />
                       {splitting || refreshing ? "刷新中…" : "刷新任务"}
                     </button>
@@ -368,7 +367,7 @@ export function PlanDrawer({ plan, onClose, onRefresh, onPlanNameChange }: Props
                       {tasks.map((task) => {
                               const isToggling = toggling.has(task.id);
                               return (
-                                <div key={task.id} className="group/task flex items-start gap-2.5 rounded-lg px-2 py-2 hover:bg-white/[0.03]">
+                                <div key={task.id} className="group/task flex min-w-0 items-start gap-2.5 rounded-lg px-2 py-2 hover:bg-accent/70">
                                   {/* 勾选 */}
                                   <button onClick={() => !isToggling && toggleTask(task)} disabled={isToggling}
                                     className="shrink-0 mt-0.5 cursor-pointer disabled:opacity-50">
